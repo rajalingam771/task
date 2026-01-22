@@ -21,7 +21,7 @@ First, make sure you have your environment set up for React Native (Node.js, JDK
 
 1.  **Clone the repo** and hop into the folder:
     ```bash
-    git clone <repo-url>
+    git clone https://github.com/rajalingam771/task.git
     cd AlbumApp
     ```
 
