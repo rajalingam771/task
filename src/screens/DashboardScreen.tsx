@@ -37,6 +37,8 @@ export const DashboardScreen = () => {
     const loadData = async () => {
         try {
             const data = await fetchAlbums();
+            console.log("data----", data);
+
             setAlbums(data);
         } catch (e) {
             console.error(e);
@@ -70,7 +72,7 @@ export const DashboardScreen = () => {
                 key={numColumns} // Force re-render when changing columns
                 data={albums}
                 renderItem={renderItem}
-                keyExtractor={(item) => item.collectionId?.toString()}
+                keyExtractor={(item, index) => item.collectionId ? `${item.collectionId}-${index}` : index.toString()}
                 contentContainerStyle={{ paddingBottom: theme.spacing.xl }}
                 numColumns={numColumns}
                 columnWrapperStyle={numColumns > 1 ? { justifyContent: 'space-between' } : undefined}

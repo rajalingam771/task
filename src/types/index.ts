@@ -11,6 +11,7 @@ export interface Album {
   trackCount: number;
   copyright: string;
   description?: string;
+  previewUrl: string;
 }
 
 export interface SearchResponse {

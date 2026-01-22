@@ -26,6 +26,7 @@ export const fetchAlbums = async (): Promise<Album[]> => {
 const loadOfflineAlbums = async (): Promise<Album[]> => {
     try {
         const jsonValue = await AsyncStorage.getItem(STORAGE_KEY);
+        console.log("jsonValue---- offline calling", jsonValue);
         return jsonValue != null ? JSON.parse(jsonValue) : [];
     } catch (e) {
         console.error('Failed to load offline data', e);

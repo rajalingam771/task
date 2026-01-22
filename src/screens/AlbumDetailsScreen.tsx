@@ -1,9 +1,9 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
 import styled from 'styled-components/native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../types/navigation';
 import { theme } from '../config/theme';
+import Video from 'react-native-video';
 
 type AlbumDetailsRouteProp = RouteProp<RootStackParamList, 'AlbumDetails'>;
 
@@ -58,37 +58,43 @@ const Value = styled.Text`
 `;
 
 export const AlbumDetailsScreen = () => {
-    const route = useRoute<AlbumDetailsRouteProp>();
-    const { album } = route.params;
+  const route = useRoute<AlbumDetailsRouteProp>();
+  const { album } = route.params;
 
-    return (
-        <Container>
-            <HeaderImage source={{ uri: album.artworkUrl100.replace('100x100bb', '600x600bb') }} />
-            <Content>
-                <Title>{album.collectionName}</Title>
-                <Subtitle>{album.artistName}</Subtitle>
+  return (
+    <Container>
+      {/* <HeaderImage source={{ uri: album.artworkUrl100.replace('100x100bb', '600x600bb') }} /> */}
+      <Video
+        source={{ uri: album.previewUrl }}
+        style={{ width: '100%', aspectRatio: 16 / 9 }}
+        controls
+      />
+      <Content>
+        <Title>{album.collectionName}</Title>
+        <Subtitle>{album.artistName}</Subtitle>
 
-                <DetailRow>
-                    <Label>Genre</Label>
-                    <Value>{album.primaryGenreName}</Value>
-                </DetailRow>
-                <DetailRow>
-                    <Label>Price</Label>
-                    <Value>{album.collectionPrice} {album.currency}</Value>
-                </DetailRow>
-                <DetailRow>
-                    <Label>Release Date</Label>
-                    <Value>{new Date(album.releaseDate).toLocaleDateString()}</Value>
-                </DetailRow>
-                <DetailRow>
-                    <Label>Track Count</Label>
-                    <Value>{album.trackCount}</Value>
-                </DetailRow>
-                <DetailRow>
-                    <Label>Copyright</Label>
-                    <Value>{album.copyright}</Value>
-                </DetailRow>
-            </Content>
-        </Container>
-    );
+        <DetailRow>
+          <Label>Genre</Label>
+          <Value>{album.primaryGenreName}</Value>
+        </DetailRow>
+        <DetailRow>
+          <Label>Price</Label>
+          <Value>{album.collectionPrice} {album.currency}</Value>
+        </DetailRow>
+        <DetailRow>
+          <Label>Release Date</Label>
+          <Value>{new Date(album.releaseDate).toLocaleDateString()}</Value>
+        </DetailRow>
+        <DetailRow>
+          <Label>Track Count</Label>
+          <Value>{album.trackCount}</Value>
+        </DetailRow>
+        <DetailRow>
+          <Label>Copyright</Label>
+          <Value>{album.copyright}</Value>
+        </DetailRow>
+      </Content>
+      
+    </Container>
+  );
 };
